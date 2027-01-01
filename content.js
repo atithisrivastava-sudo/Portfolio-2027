@@ -10,11 +10,11 @@ const CONTENT = {
   portrait: "",
 
   // Words between *stars* turn green.
-  about: "Leading design across *Growth at OneVasco*, optimizing key funnels, building *Safe Drop* from 0→1 to help users get visa service chosen and rethinking how users discover visa services.",
+  about: "Leading design across *Growth at OneVasco*, optimizing key funnels, building *Safe Drop* from 0→1 to help users choose a visa service, and rethinking how users discover visa services.",
 
   projects: [
     // `slug` gives a project its own address and, if STORIES in parent-wallet.js has the same key, its own full page.
-    { slug: "parent-wallet", client: "Extramarks", date: "K–12 learning app", title: "Designing a parent-funded wallet so students can buy courses when a parent isn’t there", summary: "I designed a shared wallet for Extramarks. Parents add money and set a limit when they have time, and students buy courses from it on their own.", image: "images/parent-wallet/card.webp", art: "phone" },
+    { slug: "parent-wallet", client: "Extramarks", date: "K–12 learning app", title: "A parent-funded wallet cut payment drop-offs from 68.2% to 27.3%", summary: "I designed a shared wallet for Extramarks that parents fill in advance, so students can buy courses on their own. Purchases per student rose 11.54%.", image: "images/parent-wallet/card.webp", art: "phone" },
     { client: "Client two", date: "Month 2026", title: "Your second project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "desktop" },
     { client: "Client three", date: "Month 2026", title: "Your third project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "boards" },
     { client: "Client four", date: "Month 2026", title: "Your fourth project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "tablet" },

@@ -16,11 +16,23 @@ const STORIES = {
     const pan = (body, name) => `<div class="pan" tabindex="0" role="group" aria-label="${name}">${body}</div>`;
     const wide = (file, w, h, alt, caption, color) => fig(pan(img(file, w, h, alt), caption), caption, color);
     const phones = (list, name, color) => fig(pan(`<div class="phones n${list.length}">${list.map(([file, alt, caption, tag]) => `<figure>${tag ? `<b class="tag-${tag === "Chosen" ? "yes" : "no"}">${tag}</b>` : ""}${img(file, 580, 1188, alt)}<figcaption>${caption}</figcaption></figure>`).join("")}</div>`, name), "", color);
-    const part = (id, title, body) => `<section id="${id}" data-part><h2>${title}</h2>${body}</section>`;
+    // The timeline in the sidebar. The same number or letter and name label each section on the page.
+    const steps = [["glance", "At a glance"], ["leaving", "The problem"], ["cause", "Research"], ["people", "Reframing the problem"],
+      ["ideas", "Design decisions", [["ideas", "Comparing simpler ideas"], ["wallet", "Moving payment earlier"], ["family", "Designing for siblings"], ["split", "Dividing the money"], ["limits", "Setting spending limits"]]],
+      ["results", "Results"], ["next", "Reflection"]];
+    const mark = (n, name, cls = "") => `<p class="step ${cls}"><span>${n}</span>${name}</p>`;
+    const labels = {};
+    const rail = steps.map(([id, name, subs], i) => {
+      const n = `0${i + 1}`;
+      labels[id] = mark(n, name);
+      if (!subs) return `<li><button data-jump="${id}"><span>${n}</span>${name}</button></li>`;
+      subs.forEach(([sub, t], k) => labels[sub] = (k ? "" : mark(n, name, "group")) + mark("abcdefgh"[k], t, "sub"));
+      return `<li class="group"><button data-jump="decisions"><span>${n}</span>${name}</button><ol>${subs.map(([sub, t], k) => `<li><button data-jump="${sub}"><span>${"abcdefgh"[k]}</span>${t}</button></li>`).join("")}</ol></li>`;
+    }).join("");
+    const part = (id, title, body) => `<section id="${id}" data-part>${labels[id]}<h2>${title}</h2>${body}</section>`;
     // A table whose cells carry their column name, so each row can become a small card on a phone.
     const grid = (cls, head, rows) => `<table class="${cls}"><thead><tr>${head.map(h => h ? `<th scope="col">${h}</th>` : "<td></td>").join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-label="${head[i]}">${c}</td>` : `<th scope="row"${head[0] ? ` data-label="${head[0]}"` : ""}>${c}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
     const did = (...rows) => grid("did", ["What I did", "Why"], rows);
-    const parts = [["leaving", "Unfinished payments"], ["cause", "Finding the cause"], ["people", "Two people"], ["ideas", "Two simpler ideas"], ["wallet", "The wallet"], ["family", "The challenge"], ["split", "Dividing the money"], ["limits", "Limiting spending"], ["results", "After release"], ["next", "What’s left to solve"]];
 
     const box = (x, y, text, cls = "", sub = "") => `<g class="${cls}"><rect x="${x - 92}" y="${y - 26}" width="184" height="52"/><text x="${x}" y="${sub ? y - 3 : y + 5}" text-anchor="middle">${text}${sub ? `<tspan x="${x}" dy="17">${sub}</tspan>` : ""}</text></g>`;
     const lanes = `<svg class="lanes" viewBox="0 0 752 430" role="img" aria-label="Before the wallet, the student taps Proceed to Pay and the parent must pay right then, or the purchase stops. With the wallet, the parent adds money and sets a limit first. Later, the student chooses a course and swipes to buy.">
@@ -33,9 +45,10 @@ const STORIES = {
       <path class="line" d="M308 380H430V324"/><path class="line" d="M522 296H550"/>${box(216, 380, "Adds money", "good", "and sets a limit")}${box(430, 296, "Chooses a course")}${box(644, 296, "Swipes to buy")}
       <text class="note" x="442" y="360">later, with no parent needed</text></svg>`;
 
-    return `<nav class="rail" aria-label="Sections">${parts.map(([id, t]) => `<button data-jump="${id}">${t}</button>`).join("")}</nav>
+    return `<nav class="rail" aria-label="Sections"><ol>${rail}</ol></nav>
     <div class="body">
-    <div class="opening">
+    <div class="opening" id="glance" data-part>
+      ${labels.glance}
       ${fig(img("cover", 2000, 1483, "Two phones. On the parent’s, wallet balances for Ravi, Shruti and Rahul with a form to add money. On the student’s, a wallet balance and recent purchases."))}
       <dl>
         <div><dt>Problem</dt><dd>Students chose courses, but a parent had to be there to pay.</dd></div>
@@ -63,6 +76,7 @@ const STORIES = {
       ${did(["<b>Changed the question</b> from how to fix checkout to when a parent should say yes", "Rahul decides at one moment and his parent can pay at another. A better page wouldn’t bring them together."])}
       <p class="key">How might we let parents say yes before the student needs to buy, without losing control over what is spent?</p>`)}
 
+    <div id="decisions">
     ${part("ideas", "Two simpler ideas each worked for only one of them", `
       <p><b>Send the parent a payment request.</b> They can pay from anywhere, but Rahul still waits for them to see it.</p>
       ${wide("approve", 1800, 1147, "Three phones: a WhatsApp message asks the parent to pay for a package, the parent approves the payment, and a confirmation arrives.", "A payment request on WhatsApp.", "var(--blue)")}
@@ -96,6 +110,8 @@ const STORIES = {
       ${did(["<b>Chose a weekly or monthly limit</b> for each child", "It works like pocket money, and parents don’t need to know what courses cost."], ["<b>Accepted that one large purchase could use it all</b>", "A child still can’t spend more than the limit or the balance, and the parent chose both."], ["<b>Left out the limit per purchase</b>, alone or combined", "Alone, it expects parents to know prices. Combined, it’s a lot to set up."])}
       <p>The same balance and swipe then went everywhere students buy.</p>
       ${fig(img("everywhere", 1600, 1327, "Practice, revision batch and subscription screens, each with a wallet balance and Swipe to Buy."), "Practice modules, revision batches and subscriptions.", "var(--purple)", "mid")}`)}
+
+    </div>
 
     ${part("results", "After release, more students finished what they started", `
       <p>In the first quarter after release:</p>
