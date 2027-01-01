@@ -26,9 +26,10 @@ function reveal(tag, text, cls = "") {
   return `<${tag} class="reveal ${cls}" data-reveal><span class="sr">${esc(text.replaceAll("*", ""))}</span><span aria-hidden="true">${words}</span></${tag}>`;
 }
 
+const address = i => C.projects[i].slug || `project-${i + 1}`;
 const projectCard = (p, i) => `<article class="project">
   <span class="tag">${ICON.comp} Project ${i + 1}</span>
-  <a class="card box" style="--c:var(--purple)" href="#project-${i + 1}">
+  <a class="card box" style="--c:var(--purple)" href="#${address(i)}">
     <div class="info"><p class="meta">${esc(p.client)} <i></i> ${esc(p.date)}</p>${reveal("h3", p.title)}${reveal("p", p.summary, "sum")}<span class="btn">View case study ${ICON.right}</span></div>
     <div class="shot">${picture(p.image, p.art, p.title)}</div>${handles}
   </a></article>`;
@@ -92,14 +93,19 @@ const PAGES = {
     <h1 class="title">Projects worth exploring</h1>${C.projects.map(projectCard).join("")}<div class="hookwrap">${ribbon("hook", "scroll")}</div></section>`,
 
   project: i => {
-    const p = C.projects[i], n = (i + 1) % C.projects.length, cs = { ...C.caseStudy, ...p };
+    const p = C.projects[i], n = (i + 1) % C.projects.length, cs = { ...C.caseStudy, ...p }, story = STORIES[p.slug];
+    if (story) return `<article class="case story">
+      <a class="btn" href="#projects">${ICON.left} All projects</a>
+      <p class="meta">${esc(p.client)} <i></i> ${esc(p.date)}</p><h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>
+      <div class="cols">${story()}</div>
+      <a class="btn" href="#${address(n)}">Next: ${esc(C.projects[n].title)} ${ICON.right}</a></article>`;
     return `<article class="case">
       <a class="btn" href="#projects">${ICON.left} All projects</a>
       <p class="meta">${esc(p.client)} <i></i> ${esc(p.date)}</p><h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>
       <div class="box card cover" style="--c:var(--purple)">${picture(p.image, p.art, p.title)}${handles}</div>
       <dl>${cs.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${cs.sections.map(s => `<section><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`).join("")}
-      <a class="btn" href="#project-${n + 1}">Next: ${esc(C.projects[n].title)} ${ICON.right}</a></article>`;
+      <a class="btn" href="#${address(n)}">Next: ${esc(C.projects[n].title)} ${ICON.right}</a></article>`;
   },
 };
 
@@ -123,6 +129,8 @@ document.addEventListener("click", async e => {
   const soon = e.target.closest("[data-soon]");
   if (soon) toast(soon.dataset.soon);
   if (e.target.closest(".mail")) try { await navigator.clipboard.writeText(C.email); toast("Email copied"); } catch { toast(C.email); }
+  const jump = e.target.closest("[data-jump]");
+  if (jump) document.getElementById(jump.dataset.jump).scrollIntoView({ behavior: still ? "auto" : "smooth" });
   if (e.target.closest(".skip")) { e.preventDefault(); $("main").focus(); }
 });
 
@@ -147,6 +155,15 @@ function paint() {
     const r = path.ownerSVGElement.getBoundingClientRect();
     const p = still ? 1 : clamp((vh * 1.05 - r.top) / (Math.min(r.height, vh) * .95));
     path.style.strokeDashoffset = 1 - p; path.style.opacity = p > .01 ? 1 : 0;
+  }
+  const rail = $(".rail");
+  if (rail) {
+    const here = $$("[data-part]").filter(s => s.getBoundingClientRect().top < vh * .4).pop() || $("[data-part]");
+    const old = $("[aria-current]", rail), now = $(`[data-jump="${here.id}"]`, rail);
+    if (old !== now) {
+      old?.removeAttribute("aria-current"); now.setAttribute("aria-current", "true");
+      if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: now.offsetLeft - 20 });
+    }
   }
   const sv = $(".services");
   if (sv) {
@@ -206,8 +223,8 @@ function carousel() {
 
 /* ---------- routing ---------- */
 function route() {
-  const id = location.hash.slice(1), m = id.match(/^project-(\d+)$/), i = m && m[1] - 1;
-  if (m && C.projects[i]) return { key: id, nav: "projects", title: C.projects[i].title, html: () => PAGES.project(i) };
+  const id = location.hash.slice(1), m = id.match(/^project-(\d+)$/), i = m ? m[1] - 1 : C.projects.findIndex(p => p.slug && p.slug === id);
+  if (C.projects[i]) return { key: id, nav: "projects", title: C.projects[i].title, html: () => PAGES.project(i) };
   const key = ["about", "projects"].includes(id) ? id : "home";
   return { key, nav: key, title: { home: "Portfolio", about: "About", projects: "Projects" }[key], html: PAGES[key] };
 }

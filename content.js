@@ -13,7 +13,8 @@ const CONTENT = {
   about: "I’m a *product designer* and this is where your short bio goes: who you design for, what you love *building* and why.",
 
   projects: [
-    { client: "Client one", date: "Month 2026", title: "Your first project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "phone" },
+    // `slug` gives a project its own address and, if STORIES in parent-wallet.js has the same key, its own full page.
+    { slug: "parent-wallet", client: "Extramarks", date: "K–12 learning app", title: "Designing a parent-funded wallet that lets Extramarks students buy without waiting for a parent", summary: "I designed a wallet that parents fill in advance, so students can pay for a course on their own, within limits their parents set.", image: "images/parent-wallet/card.webp", art: "phone" },
     { client: "Client two", date: "Month 2026", title: "Your second project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "desktop" },
     { client: "Client three", date: "Month 2026", title: "Your third project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "boards" },
     { client: "Client four", date: "Month 2026", title: "Your fourth project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "tablet" },
