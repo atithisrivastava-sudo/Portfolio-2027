@@ -14,7 +14,7 @@ const CONTENT = {
 
   projects: [
     // `slug` gives a project its own address and, if STORIES in parent-wallet.js has the same key, its own full page.
-    { slug: "parent-wallet", client: "Extramarks", date: "K–12 learning app", title: "Designing a parent-funded wallet that lets Extramarks students buy without waiting for a parent", summary: "I led the design of a wallet that parents fund ahead of time and limit by week or month, so a purchase no longer depends on a parent being there to pay.", image: "images/parent-wallet/card.webp", art: "phone" },
+    { slug: "parent-wallet", client: "Extramarks", date: "K–12 learning app", title: "Designing a parent-funded wallet that lets Extramarks students buy without waiting for a parent", summary: "I designed a wallet that parents fill in advance, so students can pay for a course on their own, within limits their parents set.", image: "images/parent-wallet/card.webp", art: "phone" },
     { client: "Client two", date: "Month 2026", title: "Your second project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "desktop" },
     { client: "Client three", date: "Month 2026", title: "Your third project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "boards" },
     { client: "Client four", date: "Month 2026", title: "Your fourth project title", summary: "Two or three lines on the problem, who it was for, and what changed because of your work.", image: "", art: "tablet" },
