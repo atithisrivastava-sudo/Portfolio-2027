@@ -112,9 +112,11 @@ main{display:block;overflow-x:clip;min-height:100vh}section{position:relative}
 
 /* full case study pages (parent-wallet.js) */
 .story{max-width:1240px}.story h1{font-size:clamp(34px,4.3vw,58px);line-height:1.08;max-width:17em}.story .lead{max-width:660px}
-.cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;margin-top:56px;align-items:start}
-.rail{position:sticky;top:32px;display:grid;font-size:15px;color:var(--soft)}.rail button{position:relative;text-align:left;min-height:36px;padding:6px 0 6px 18px;transition:color .2s}
-.rail button::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border:1px solid #aaa49c;background:#fff}.rail :is(button:hover,[aria-current]){color:#000}.rail [aria-current]::before{background:var(--purple);border-color:var(--purple)}
+.cols{display:grid;grid-template-columns:224px minmax(0,1fr);gap:44px;margin-top:56px;align-items:start}
+.rail{position:sticky;top:32px;font-size:15px;line-height:1.35;color:var(--soft)}.rail button{display:grid;grid-template-columns:26px 1fr;width:100%;text-align:left;min-height:34px;padding:7px 0;transition:color .2s}
+.rail button span,.step span{font-variant-numeric:tabular-nums}.rail button span{color:#77726c}.rail ol ol{margin-left:26px;border-left:1px solid #0002}.rail ol ol button{grid-template-columns:18px 1fr;padding-left:12px;min-height:32px;font-size:14px}
+.rail button:hover,.rail .group:has([aria-current])>button{color:#000}.rail [aria-current],.rail [aria-current] span{color:var(--purple)}.rail ol ol [aria-current]{box-shadow:-2px 0 var(--purple)}
+.opening{scroll-margin-top:72px}.story .body .step{display:flex;gap:10px;font-size:16px;line-height:1.4;font-weight:600;color:#000;margin-bottom:14px}.story .body .step span{color:var(--purple)}.story .body .step.group{font-size:18px;padding-bottom:12px;border-bottom:1px solid #0002;margin-bottom:28px;max-width:none}.story .body .sub{color:var(--soft)}
 .story .body section{display:block;padding:96px 0 0;border:0}
 .story h2{font-size:clamp(27px,3vw,39px);line-height:1.16;max-width:20em;margin-bottom:26px}.story h3{font-size:23px;line-height:1.25;margin:44px 0 10px}
 .story .body p{font-size:17.500px;line-height:1.6;color:#3c3a38;max-width:40em;margin:0 0 16px}
@@ -171,7 +173,7 @@ footer{position:relative;background:#000;color:#fff;min-height:100vh;padding:cla
 }
 @media(max-width:960px){
   .cols{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:36px}
-  .rail{display:flex;gap:4px;overflow-x:auto;top:0;z-index:6;background:var(--bg);margin:0 -20px;padding:4px 20px;border-bottom:1px solid #0002;scrollbar-width:none}.rail button{flex:none;min-height:44px;padding-right:10px;white-space:nowrap}.rail button::before{top:18px}
+  .rail{overflow-x:auto;top:0;z-index:6;background:var(--bg);margin:0 -20px;padding:4px 20px;border-bottom:1px solid #0002;scrollbar-width:none}.rail :is(ol,ol ol){display:flex;gap:4px;margin:0;border:0}.rail li{flex:none;display:flex}.rail :is(button,ol ol button){display:flex;gap:6px;width:auto;min-height:44px;align-items:center;padding:0 10px 0 0;font-size:15px;white-space:nowrap}.rail ol ol [aria-current]{box-shadow:none}
 }
 @media(max-width:700px){
   .story{padding-top:104px}.story>.meta{margin-top:32px}.story .body section{padding-top:80px}
