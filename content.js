@@ -10,7 +10,7 @@ const CONTENT = {
   portrait: "",
 
   // Words between *stars* turn green.
-  about: "Leading design across *Growth at OneVasco*, optimizing key funnels, building *Safe Drop* from 0→1 to help users get visa service chosen and rethinking how users discover visa services.",
+  about: "I’m a *product designer* and this is where your short bio goes: who you design for, what you love *building* and why.",
 
   projects: [
     // `slug` gives a project its own address and, if STORIES in parent-wallet.js has the same key, its own full page.
